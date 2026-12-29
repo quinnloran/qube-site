@@ -69,7 +69,7 @@ Before choosing a topic, check every published folder under `blog/` and the open
 
 3. Replace every placeholder: `POST TITLE GOES HERE`, the whole `META DESCRIPTION GOES HERE...` sentence, `POST-SLUG`, `CATEGORY`, `YYYY-MM-DD`, `Month D, YYYY`, and every `DOI-HERE`. Also replace all sample article text, FAQ entries and sources. Include the title, description and URL everywhere they repeat in `<head>` and JSON-LD.
 4. Replace the template's `<meta name="robots" content="noindex, nofollow">` with `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`, and remove the template instruction comment at the top. The draft PR itself keeps the post unpublished until Quinn merges it. Do not leave `noindex` on a post that will be merged.
-5. Keep the template's header, navigation, footer and cart markup. The post uses `../../styles.css?v=6` and `../../app.js?v=6`. Copy the exact asset URLs currently used by the template. Do not link to the old `/assets/site.css` or `/assets/footer.css`; those files remain only for compatibility with older references.
+5. Keep the template's header, navigation, footer and cart markup. The post uses `../../styles.css?v=7` and `../../app.js?v=7`. Copy the exact asset URLs currently used by the template. Do not link to the old `/assets/site.css` or `/assets/footer.css`; those files remain only for compatibility with older references.
 
 ### New post layout
 
@@ -121,7 +121,7 @@ Example:
 
 - Leave the curated `article.featured` as it is unless Quinn asks to feature a different post. The featured post is a full-width navy text card with no image and a Read article button. The new daily post is the first card in the grid.
 - Every post needs a table of contents (`details.toc`) whose links match the H2 ids, then FAQ and Sources.
-- Increase the count in `<button ... data-filter="all" ...>All (15)</button>` (15 at redesign launch). The count is every published post, including the featured one.
+- Increase the count in `<button ... data-filter="all" ...>All (16)</button>` (16 published posts now, including the featured one). The count is every published post, including the featured one.
 - Add one entry to the `blogPost` array of the `Blog` object in the page's JSON-LD:
   `{"@type": "BlogPosting", "headline": "Creatine for wrestlers: what research shows", "url": "https://qubehydration.com/blog/creatine-for-wrestlers/"}`
 

@@ -24,15 +24,15 @@
     jar: {
       "Citrus Burst": {
         src: BASE + "/assets/product-qube-jar-scoop.webp",
-        alt: "Matte deep-navy QUBE canister with tonal embossed QUBE lettering beside a clear square-cup scoop filled with golden-orange Citrus Burst powder"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of orange Citrus Burst drink"
       },
       "Tart Cherry": {
         src: BASE + "/assets/product-tub-cherry.webp",
-        alt: "Matte deep-navy QUBE canister with tonal embossed QUBE lettering beside a clear square-cup scoop filled with rich dark cherry-red Tart Cherry powder"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of dark cherry-red Tart Cherry drink"
       },
       "Unflavored": {
         src: BASE + "/assets/product-tub-unflavored.webp",
-        alt: "Matte deep-navy QUBE canister with tonal embossed QUBE lettering beside a clear square-cup scoop filled with natural cream Unflavored powder"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of clear Unflavored drink"
       }
     },
     sticks: {
@@ -52,15 +52,15 @@
     bundle: {
       "Citrus Burst": {
         src: BASE + "/assets/product-bundle-citrus-v3.webp",
-        alt: "Matte deep-navy QUBE canister with a clear square-cup scoop of golden-orange Citrus Burst powder beside three navy QUBE Citrus Burst travel stick packs with orange bands"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of orange Citrus Burst drink and three navy QUBE Citrus Burst travel stick packs with orange bands"
       },
       "Tart Cherry": {
         src: BASE + "/assets/product-bundle-cherry-v3.webp",
-        alt: "Matte deep-navy QUBE canister with a clear square-cup scoop of dark cherry-red Tart Cherry powder beside three navy QUBE Tart Cherry travel stick packs with deep cherry-red bands"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of dark cherry-red Tart Cherry drink and three navy QUBE Tart Cherry travel stick packs with deep cherry-red bands"
       },
       "Unflavored": {
         src: BASE + "/assets/product-bundle-unflavored-v3.webp",
-        alt: "Matte deep-navy QUBE canister with a clear square-cup scoop of natural cream Unflavored powder beside three navy QUBE Unflavored travel stick packs with warm cream bands"
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of clear Unflavored drink and three navy QUBE Unflavored travel stick packs with warm cream bands"
       }
     }
   };
@@ -70,6 +70,20 @@
     var key = flavor;
     if (key && key.indexOf("Tart Cherry") === 0) key = "Tart Cherry";
     return byFmt[key] || byFmt["Citrus Burst"];
+  }
+  /* Product page gallery only: citrus bundle uses the Johns Hopkins bottle shot. */
+  function galleryMedia(fmt, flavor) {
+    var media = productMedia(fmt, flavor);
+    if (!media) return null;
+    var key = flavor;
+    if (key && key.indexOf("Tart Cherry") === 0) key = "Tart Cherry";
+    if (fmt === "bundle" && (!key || key === "Citrus Burst")) {
+      return {
+        src: BASE + "/assets/product-bundle-citrus-jhu-logo.webp",
+        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of orange Citrus Burst drink with a Johns Hopkins University logo, and three navy QUBE Citrus Burst travel stick packs with orange bands"
+      };
+    }
+    return media;
   }
   var PRODUCTS = {
     jar: { name: "Home QUBE Tub + Square-Cup Scoop", img: BASE + "/assets/product-qube-jar-scoop.webp", servings: 30 },
@@ -377,7 +391,7 @@
     function preloadVariants() {
       ["jar", "sticks", "bundle"].forEach(function (fmtKey) {
         ["Citrus Burst", "Tart Cherry", "Unflavored"].forEach(function (flv) {
-          var m = productMedia(fmtKey, flv);
+          var m = galleryMedia(fmtKey, flv);
           if (m) { var pre = new Image(); pre.src = m.src; }
         });
       });
@@ -391,7 +405,7 @@
     function price(fmt, plan) { var p = FORMATS[fmt].price; return plan === "sub" ? p * 0.8 : p; }
     function syncFlavorThumbs() {
       ["jar", "sticks", "bundle"].forEach(function (fmtKey) {
-        var m = productMedia(fmtKey, state.flavor);
+        var m = galleryMedia(fmtKey, state.flavor);
         var thumbImg = $('.thumb[data-key="' + fmtKey + '"] img');
         if (m && thumbImg) {
           thumbImg.setAttribute("src", m.src);
@@ -414,7 +428,7 @@
       $$(".thumb").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-key") === key ? "true" : "false"); });
       if (key === "facts") { mainBox.classList.add("show-facts"); return; }
       mainBox.classList.remove("show-facts");
-      var m = productMedia(key, state.flavor);
+      var m = galleryMedia(key, state.flavor);
       if (m) { swapMainSrc(m.src, m.alt); return; }
       var t = $('.thumb[data-key="' + key + '"] img');
       if (t) { swapMainSrc(t.getAttribute("src"), t.getAttribute("alt")); }
