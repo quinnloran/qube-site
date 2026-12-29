@@ -69,13 +69,13 @@ Before choosing a topic, check every published folder under `blog/` and the open
 
 3. Replace every placeholder: `POST TITLE GOES HERE`, the whole `META DESCRIPTION GOES HERE...` sentence, `POST-SLUG`, `CATEGORY`, `YYYY-MM-DD`, `Month D, YYYY`, and every `DOI-HERE`. Also replace all sample article text, FAQ entries and sources. Include the title, description and URL everywhere they repeat in `<head>` and JSON-LD.
 4. Replace the template's `<meta name="robots" content="noindex, nofollow">` with `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`, and remove the template instruction comment at the top. The draft PR itself keeps the post unpublished until Quinn merges it. Do not leave `noindex` on a post that will be merged.
-5. Keep the template's header, navigation, footer and cart markup. The post uses `../../styles.css?v=5` and `../../app.js?v=5`. Copy the exact asset URLs currently used by the template. Do not link to the old `/assets/site.css` or `/assets/footer.css`; those files remain only for compatibility with older references.
+5. Keep the template's header, navigation, footer and cart markup. The post uses `../../styles.css?v=6` and `../../app.js?v=6`. Copy the exact asset URLs currently used by the template. Do not link to the old `/assets/site.css` or `/assets/footer.css`; those files remain only for compatibility with older references.
 
 ### New post layout
 
 From top to bottom, `blog/_template/index.html` contains:
 
-- `section.article-hero`: breadcrumb (`../` back to the blog), the single `<h1>`, a short `p.article-lead`, and `div.article-meta` with category, reading time, `<time datetime="YYYY-MM-DD">Month D, YYYY</time>`, and By Quinn, Founder of QUBE.
+- `section.article-hero`: breadcrumb (`../` back to the blog), the single `<h1>`, a short `p.article-lead`, and `div.article-meta` with reading time, `<time datetime="YYYY-MM-DD">Month D, YYYY</time>`, and By Quinn, Founder of QUBE. Do not put a category chip or a cover image in the post header. Keep the category in the breadcrumb and in `data-cat` on cards.
 - `article.article-surface > div.article-body`:
   - `div.takeaways`: Key takeaways.
   - `details.toc`: "In this post", with links matching the `id` of each H2, followed by `#faq` and `#sources`.
@@ -85,7 +85,7 @@ From top to bottom, `blog/_template/index.html` contains:
   - `div.author-card`, `div.article-cta`, and `p.article-disclaimer`: keep these from the template.
 - `section.related-section`: fill its `div.grid.grid-3` with three related existing posts.
 
-For related cards, copy three complete `<article class="card post" data-cat="...">` elements from the related section of an existing post such as `blog/creatine-loading/index.html`. Their links go to a sibling post, for example `../when-to-take-creatine/`. Update the link, title, summary and date together.
+For related cards, copy three complete `<article class="card post" data-cat="...">` elements from the related section of an existing post such as `blog/creatine-loading/index.html`. Their links go to a sibling post, for example `../when-to-take-creatine/`. Update the link, title, summary and date together. Related cards are text only: title, then summary, then date and read time. Do not add a cover, photo, or category chip. Keep `data-cat` so the category-colored top border stays correct.
 
 For tables, wrap the table in `<div class="table-wrap">` and use `<table class="data">`, with a `<caption>`, `<thead>` and `<tbody>`.
 
@@ -109,18 +109,18 @@ Categories: use one of these four. This replaces the old category list.
 
 ### 2. Update `blog/index.html`
 
-Copy a complete `<article class="card post" data-cat="performance">` card with the matching category and insert it **at the top of** the main `<div class="grid grid-3">`, directly below the category filter buttons. Change its link to `./<slug>/`, and set its category, title, summary, date and reading time. Keep the cover short if it is a patterned cover, or use an existing image with alt text, width and height.
+Copy a complete `<article class="card post" data-cat="performance">` card with the matching category and insert it **at the top of** the main `<div class="grid grid-3">`, directly below the category filter buttons. Change its link to `./<slug>/`, and set `data-cat`, title, summary, date and reading time. Blog cards have no cover block, no photo and no category chip. Each card starts with its title, then the summary, then the date and read time. Keep `data-cat` so the subtle category-colored top border stays correct.
 
 Example:
 
 ```html
 <article class="card post" data-cat="performance">
-  <div aria-hidden="true" class="cover pattern"><span class="big">5 g</span></div>
-  <div class="body"><span class="tag">Performance</span><h3><a href="./creatine-for-wrestlers/">Creatine for wrestlers: what research shows</a></h3><p>A short summary of the post.</p><p class="meta">Dec 29, 2026 · 5 minute read · By Quinn</p></div>
+  <div class="body"><h3><a href="./creatine-for-wrestlers/">Creatine for wrestlers: what research shows</a></h3><p>A short summary of the post.</p><p class="meta">Dec 29, 2026 · 5 minute read · By Quinn</p></div>
 </article>
 ```
 
-- Do not replace the old `a.featured` card: that layout no longer exists. Leave the curated `article.featured` as it is unless Quinn asks to feature a different post. The new daily post is the first card in the grid.
+- Leave the curated `article.featured` as it is unless Quinn asks to feature a different post. The featured post is a full-width navy text card with no image and a Read article button. The new daily post is the first card in the grid.
+- Every post needs a table of contents (`details.toc`) whose links match the H2 ids, then FAQ and Sources.
 - Increase the count in `<button ... data-filter="all" ...>All (15)</button>` (15 at redesign launch). The count is every published post, including the featured one.
 - Add one entry to the `blogPost` array of the `Blog` object in the page's JSON-LD:
   `{"@type": "BlogPosting", "headline": "Creatine for wrestlers: what research shows", "url": "https://qubehydration.com/blog/creatine-for-wrestlers/"}`

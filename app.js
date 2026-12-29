@@ -601,3 +601,60 @@
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   }
 })();
+
+/* Keep blog card metadata aligned when some cards wrap onto extra lines. */
+(function () {
+  var groups = [];
+  document.querySelectorAll(".post").forEach(function (card) {
+    var meta = card.querySelector(":scope > .body > .meta");
+    if (!meta) return;
+    var group = groups.find(function (g) { return g.parent === card.parentElement; });
+    if (!group) {
+      group = { parent: card.parentElement, metas: [] };
+      groups.push(group);
+    }
+    group.metas.push(meta);
+  });
+  if (!groups.length) return;
+
+  function align() {
+    groups.forEach(function (g) {
+      var hidden = Array.from(g.parent.children).filter(function (c) {
+        return c.classList.contains("post") && c.hidden;
+      });
+      hidden.forEach(function (c) { c.hidden = false; });
+      g.metas.forEach(function (m) { m.style.removeProperty("min-height"); });
+      var max = Math.max.apply(null, g.metas.map(function (m) {
+        return m.getBoundingClientRect().height;
+      }));
+      if (max > 0) {
+        g.metas.forEach(function (m) { m.style.minHeight = Math.ceil(max * 100) / 100 + "px"; });
+      }
+      hidden.forEach(function (c) { c.hidden = true; });
+    });
+  }
+
+  var pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; align(); });
+  }
+  align();
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  if ("ResizeObserver" in window) {
+    var widths = new Map();
+    var observer = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) {
+        var w = e.contentRect.width;
+        if (widths.get(e.target) !== w) {
+          widths.set(e.target, w);
+          schedule();
+        }
+      });
+    });
+    groups.forEach(function (g) { observer.observe(g.parent); });
+  }
+})();

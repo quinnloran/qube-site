@@ -632,7 +632,7 @@ table.data tr:last-child td,table.data tr:last-child th{border-bottom:0}
 .article-body .toc[open] summary::after{content:"-"}
 .article-body .toc ol{margin:8px 0 6px;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-width:none}
 .article-body .toc li{margin:0}
-.article-body .toc a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;color:var(--navy);text-decoration:none}
+.article-body .toc a{display:flex;align-items:center;width:100%;min-height:44px;min-width:44px;font-size:15px;color:var(--navy);text-decoration:none}
 .article-body .toc a:hover{color:var(--orange-ink);text-decoration:underline}
 
 .article-body .answer{background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:0 14px 14px 0;padding:15px 18px;margin:0 0 16px;color:var(--navy);font-weight:500;max-width:68ch}
@@ -685,3 +685,185 @@ table.data tr:last-child td,table.data tr:last-child th{border-bottom:0}
 .form-error{margin:12px 0 0;padding:12px 14px;border:1px solid #B3261E;border-radius:12px;background:#FDF1F0;color:#8F1D16;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 form[data-roster] button[type=submit]:disabled{opacity:.7;cursor:wait}
 .legacy-anchor{display:block;width:0;height:0;overflow:hidden;margin:0;padding:0}
+
+/* Blog v2: text-first cards and article headers */
+body[data-page] .post{
+  border-top:3px solid #E3E8EC;
+  overflow:visible;
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+body[data-page] .post[data-cat="performance"]{border-top-color:#F3C2AE}
+body[data-page] .post[data-cat="hydration"]{border-top-color:#B9D9E5}
+body[data-page] .post[data-cat="recovery"]{border-top-color:#C2DFCB}
+body[data-page] .post[data-cat="founder"]{border-top-color:#E8D5A6}
+body[data-page] .post:hover,
+body[data-page] .post:focus-within{box-shadow:var(--shadow)}
+body[data-page] .post .body{padding:28px 26px 24px}
+body[data-page] .post h3{
+  margin:0 0 14px;
+  font-size:24px;
+  line-height:1.18;
+  overflow-wrap:anywhere;
+}
+body[data-page] .post .body > p:not(.meta){margin:0 0 22px;overflow-wrap:break-word}
+body[data-page] .post .meta{
+  margin-top:auto;
+  margin-bottom:0;
+  padding-top:16px;
+  border-top:1px solid #E6ECF0;
+  font-size:11.5px;
+  letter-spacing:.025em;
+  line-height:1.6;
+  overflow-wrap:break-word;
+}
+
+body[data-page] .featured{
+  display:block;
+  width:100%;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,90,31,.22), transparent 42%),
+    linear-gradient(115deg,#0E1726 0%,#111D30 62%,#19283D 100%);
+  color:#fff;
+  border:1px solid #0E1726;
+  border-radius:24px;
+  margin-bottom:36px;
+  box-shadow:var(--shadow);
+}
+body[data-page] .featured .body{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:48px;
+  padding:52px 60px 40px;
+  align-items:center;
+}
+body[data-page] .featured h2{
+  grid-column:1 / -1;
+  margin:0 0 20px;
+  max-width:100%;
+  color:#fff;
+  font-size:clamp(32px,3.8vw,52px);
+  line-height:1.08;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+body[data-page] .featured .lead{
+  grid-column:1 / -1;
+  color:#D0D8E2;
+  font-size:20px;
+  line-height:1.55;
+  max-width:72ch;
+  margin:0 0 32px;
+}
+body[data-page] .featured .meta{
+  grid-column:1;
+  align-self:center;
+  margin:0;
+  color:#C6D0DC;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  overflow-wrap:break-word;
+}
+body[data-page] .featured .featured-action{
+  grid-column:2;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:48px;
+  padding:10px 22px;
+  border-radius:999px;
+  background:#FF5A1F;
+  color:#0E1726;
+  font-weight:700;
+  font-size:16px;
+  line-height:1.2;
+}
+body[data-page] .featured h2 a:focus-visible{outline:none}
+body[data-page] .featured:focus-within,
+body[data-page] .post:focus-within{outline:3px solid #FF5A1F;outline-offset:3px}
+
+body[data-page] .article-hero{padding:clamp(24px,3.5vw,44px) 0 clamp(28px,3vw,40px)}
+body[data-page] .article-hero .wrap > .crumbs{
+  max-width:860px;
+  margin:0 auto 22px;
+}
+body[data-page] .article-hero-grid{display:block}
+body[data-page] .article-hero-inner{max-width:860px;margin-inline:auto}
+body[data-page] .article-hero h1{
+  max-width:none;
+  margin:0 0 22px;
+  font-size:clamp(32px,4.6vw,60px);
+  line-height:1.07;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+body[data-page] .article-lead{max-width:none;margin-bottom:26px}
+body[data-page] .article-meta{
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+body[data-page] .article-meta .meta-pill{
+  background:none;
+  border:0;
+  padding:0;
+  color:inherit;
+  font-weight:inherit;
+}
+
+@media (max-width:860px){
+  body[data-page] .featured .body{padding:36px 32px 32px;column-gap:24px}
+}
+@media (max-width:600px){
+  body[data-page] .post .body{padding:24px 22px 22px}
+  body[data-page] .post h3{font-size:23px}
+  body[data-page] .post .meta{font-size:11px}
+  body[data-page] .featured .body{
+    grid-template-columns:minmax(0,1fr);
+    padding:30px 22px 26px;
+    row-gap:0;
+  }
+  body[data-page] .featured h2{font-size:31px;margin-bottom:16px}
+  body[data-page] .featured .lead{font-size:17px;margin-bottom:24px}
+  body[data-page] .featured .meta{
+    grid-column:1;
+    padding-top:18px;
+    border-top:1px solid var(--line-dark);
+  }
+  body[data-page] .featured .featured-action{grid-column:1;justify-self:start;margin-top:22px}
+}
+
+/* Blog v2 readability refinements */
+body[data-page] .post .meta,
+body[data-page] .featured .meta{
+  font-family:var(--body);
+  font-size:14px;
+  letter-spacing:0;
+  text-transform:none;
+  line-height:1.5;
+}
+body[data-page] .featured{
+  background:linear-gradient(115deg,#0E1726 0%,#142137 65%,#1A2A42 100%);
+}
+body[data-page] .article-meta .meta-pill::after{
+  content:"\00b7";
+  margin-left:14px;
+}
+body[data-page] .article-hero .crumbs{padding-left:0}
+body[data-page] .article-hero .crumbs > a:first-child{padding-left:0}
+
+/* Equal metadata areas and readable article metadata */
+body[data-page] .post .meta{flex-shrink:0}
+body[data-page] .article-meta{
+  font-family:var(--body);
+  font-size:14px;
+  letter-spacing:0;
+  text-transform:none;
+  line-height:1.6;
+  gap:6px 12px;
+}
+body[data-page] .article-meta .meta-pill::after{margin-left:12px}
+@media (max-width:600px){
+  body[data-page] .article-meta > span:last-child{flex-basis:100%}
+  body[data-page] .article-meta > span:nth-last-child(2):not(.meta-pill){display:none}
+}
