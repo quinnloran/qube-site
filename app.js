@@ -369,9 +369,9 @@
   if (pdp) {
     var state = { format: "jar", flavor: "Citrus Burst", plan: "sub", qty: 1 };
     var FORMATS = {
-      jar: { price: 39, servings: 30, img: "jar", label: "Home QUBE Tub" },
-      sticks: { price: 45, servings: 30, img: "sticks", label: "Travel Sticks (30-pack)" },
-      bundle: { price: 76, servings: 60, img: "bundle", label: "Home + Gym Bag Bundle" }
+      jar: { price: 69.99, servings: 30, img: "jar", label: "Home QUBE Tub" },
+      sticks: { price: 74.99, servings: 30, img: "sticks", label: "Travel Sticks (30-pack)" },
+      bundle: { price: 139.99, servings: 60, img: "bundle", label: "Home + Gym Bag Bundle" }
     };
     var mainImg = $("#gallery-main-img"), mainBox = $("#gallery-main");
     var currentThumbKey = "jar";
