@@ -1,19 +1,60 @@
+# robots.txt for qubehydration.com
+# Search engines and AI assistants are welcome to crawl and index this site.
+
 User-agent: *
 Allow: /
+Disallow: /blog/_template/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /blog/_template/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /blog/_template/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /blog/_template/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /blog/_template/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /blog/_template/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /blog/_template/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /blog/_template/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /blog/_template/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /blog/_template/
+
+User-agent: Applebot
+Allow: /
+Disallow: /blog/_template/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /blog/_template/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /blog/_template/
+
+User-agent: CCBot
+Allow: /
+Disallow: /blog/_template/
 
 Sitemap: https://qubehydration.com/sitemap.xml

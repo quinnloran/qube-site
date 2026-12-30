@@ -1,0 +1,249 @@
+# Rules for Claude and other AI assistants working on this site
+
+Read this before editing anything, including every daily blog draft PR. Also see README.md.
+
+## Hard rules
+
+1. This is a **plain static HTML site**. Do not add Vite, React, Next.js, Astro, Tailwind, npm packages, a package.json, or any build step.
+2. Do not add a build command. Netlify build command stays **empty** and the publish directory stays **"."**.
+3. Keep files at the **repository root**: `index.html`, `product/`, `research/`, `blog/`, `assets/`, `styles.css`, `app.js`, `netlify.toml`. Never move the site into a subfolder.
+4. Keep the folder URLs: `/`, `/product/`, `/research/`, `/blog/`, `/blog/<slug>/`. Do not rename them to `.html` files. They match the addresses already on qubehydration.com.
+5. Use **relative links** between pages (for example `../product/` from a blog post). Do not switch to root-relative links, except in `404.html` and `thanks.html`, which use root-relative links.
+6. Keep the approved design and copy unless Quinn asks for a change. Do not rewrite health or supplement wording without Quinn's approval.
+7. Never add `noindex` to a public page. Only `404.html`, `thanks.html` and `blog/_template/` are noindex.
+8. Do not upload a zip file into the repo. Commit the unzipped files.
+9. `netlify.toml` is the only place for Netlify redirects and headers. Do not recreate a `_redirects` file. Keep the forced 404 rules for `/README.md` and `/CLAUDE.md`.
+10. Leave the design prototype banner and example prices unchanged until Quinn decides what to do with them.
+
+## Page layout rules
+
+- Cards in any grid must be the same height and width.
+- All text must wrap. Never clip or truncate names, titles or prices.
+- Keep one `<h1>` per page and keep headings in order (h1, then h2, then h3).
+- Every image needs descriptive `alt` text and `width` and `height` attributes. Use `loading="lazy"` for images below the first screen.
+- Keep images as .webp in `assets/`.
+
+## SEO tags to keep on every page
+
+Keep this pattern in `<head>`, with values that match the page:
+
+- `<title>` (unique) and `<meta name="description">` (unique, about 140 to 160 characters)
+- `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`
+- `<link rel="canonical" href="https://qubehydration.com/...">` (absolute, with trailing slash)
+- Open Graph: `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` (https://qubehydration.com/assets/og-image.jpg)
+- Twitter: `twitter:card` = summary_large_image, `twitter:title`, `twitter:description`, `twitter:image`
+- One `<script type="application/ld+json">` block. It must stay valid JSON.
+
+JSON-LD by page type:
+- Home: Organization + WebSite
+- Shop: Product (no offers until real prices exist) + BreadcrumbList + FAQPage
+- Science: WebPage + Organization + BreadcrumbList
+- Blog list: Blog (with blogPost list) + BreadcrumbList
+- Blog post: BlogPosting (headline, datePublished, dateModified, author Quinn, publisher, image) + BreadcrumbList + FAQPage when the post has a visible FAQ
+
+## Daily blog workflow (draft pull requests)
+
+The daily Claude routine keeps doing what it did before: create one branch from the latest `main`, named `blog/YYYY-MM-DD-<slug>`, and open one **draft pull request** into `main` of `quinnloran/qube-site`. Do not merge it or commit directly to `main`. Quinn reviews the Netlify Deploy Preview and decides when to publish.
+
+Every daily draft PR still changes these five places:
+
+1. Adds `blog/<slug>/index.html`.
+2. Modifies `blog/index.html`.
+3. Modifies `blog/feed.xml`.
+4. Modifies `sitemap.xml`.
+5. Adds a contextual link to the new post from one related existing post.
+
+Also add the post to `llms.txt`, which now lists published posts. Keep all of these file paths. Read the current files on `main` before each run; if an older saved instruction conflicts with this guide, follow this guide and use the template in the current repo.
+
+Before choosing a topic, check every published folder under `blog/` and the open draft PRs so the topic and slug are unique.
+
+### 1. Create the post from the template
+
+1. Choose a lowercase slug with hyphens and no date, for example `creatine-for-wrestlers`. The date appears only in the branch name, for example `blog/2026-12-29-creatine-for-wrestlers`.
+2. Copy `blog/_template/index.html` to `blog/<slug>/index.html`:
+
+   ```sh
+   mkdir -p blog/creatine-for-wrestlers
+   cp blog/_template/index.html blog/creatine-for-wrestlers/index.html
+   ```
+
+3. Replace every placeholder: `POST TITLE GOES HERE`, the whole `META DESCRIPTION GOES HERE...` sentence, `POST-SLUG`, `CATEGORY`, `YYYY-MM-DD`, `Month D, YYYY`, and every `DOI-HERE`. Also replace all sample article text, FAQ entries and sources. Include the title, description and URL everywhere they repeat in `<head>` and JSON-LD.
+4. Replace the template's `<meta name="robots" content="noindex, nofollow">` with `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`, and remove the template instruction comment at the top. The draft PR itself keeps the post unpublished until Quinn merges it. Do not leave `noindex` on a post that will be merged.
+5. Keep the template's header, navigation, footer and cart markup. The post uses `../../styles.css?v=7` and `../../app.js?v=7`. Copy the exact asset URLs currently used by the template. Do not link to the old `/assets/site.css` or `/assets/footer.css`; those files remain only for compatibility with older references.
+
+### New post layout
+
+From top to bottom, `blog/_template/index.html` contains:
+
+- `section.article-hero`: breadcrumb (`../` back to the blog), the single `<h1>`, a short `p.article-lead`, and `div.article-meta` with reading time, `<time datetime="YYYY-MM-DD">Month D, YYYY</time>`, and By Quinn, Founder of QUBE. Do not put a category chip or a cover image in the post header. Keep the category in the breadcrumb and in `data-cat` on cards.
+- `article.article-surface > div.article-body`:
+  - `div.takeaways`: Key takeaways.
+  - `details.toc`: "In this post", with links matching the `id` of each H2, followed by `#faq` and `#sources`.
+  - Opening paragraph, then H2 sections. Put a short `p.answer` directly under each main question heading.
+  - `section.faq#faq`: questions as H3 and answers as paragraphs.
+  - `<h2 id="sources">Sources</h2>` and `ol.sources-list`: numbered sources with `id="ref-1"`, `id="ref-2"`, and so on. Cite them inline with `<sup class="cite"><a href="#ref-1">[1]</a></sup>`.
+  - `div.author-card`, `div.article-cta`, and `p.article-disclaimer`: keep these from the template.
+- `section.related-section`: fill its `div.grid.grid-3` with three related existing posts.
+
+For related cards, copy three complete `<article class="card post" data-cat="...">` elements from the related section of an existing post such as `blog/creatine-loading/index.html`. Their links go to a sibling post, for example `../when-to-take-creatine/`. Update the link, title, summary and date together. Related cards are text only: title, then summary, then date and read time. Do not add a cover, photo, or category chip. Keep `data-cat` so the category-colored top border stays correct.
+
+For tables, wrap the table in `<div class="table-wrap">` and use `<table class="data">`, with a `<caption>`, `<thead>` and `<tbody>`.
+
+Write internal links as relative links. From `blog/<slug>/index.html`:
+
+- Home: `../../`
+- Founding Roster: `../../#roster` (previously `/#list`)
+- Homepage formula and pillars: `../../#formula`. The old homepage anchors `#formula`, `#pillars`, `#daily`, `#ritual`, `#pack`, `#list` and `#top` still lead to the closest matching section.
+- Product: `../../product/`, formula details: `../../product/#formula`
+- Research: `../../research/`
+- Another post: `../other-slug/`
+
+Categories: use one of these four. This replaces the old category list.
+
+| New category | `data-cat` in blog cards | Old categories that usually map here |
+| --- | --- | --- |
+| Performance | `performance` | Performance, and Ingredients posts mainly about performance |
+| Recovery | `recovery` | Recovery, and Ingredients posts mainly about recovery |
+| Hydration | `hydration` | Hydration, and Ingredients posts mainly about hydration |
+| Founder Notes | `founder` | Athlete life, label reading, personal posts |
+
+### 2. Update `blog/index.html`
+
+Copy a complete `<article class="card post" data-cat="performance">` card with the matching category and insert it **at the top of** the main `<div class="grid grid-3">`, directly below the category filter buttons. Change its link to `./<slug>/`, and set `data-cat`, title, summary, date and reading time. Blog cards have no cover block, no photo and no category chip. Each card starts with its title, then the summary, then the date and read time. Keep `data-cat` so the subtle category-colored top border stays correct.
+
+Example:
+
+```html
+<article class="card post" data-cat="performance">
+  <div class="body"><h3><a href="./creatine-for-wrestlers/">Creatine for wrestlers: what research shows</a></h3><p>A short summary of the post.</p><p class="meta">Dec 29, 2026 · 5 minute read · By Quinn</p></div>
+</article>
+```
+
+- Leave the curated `article.featured` as it is unless Quinn asks to feature a different post. The featured post is a full-width navy text card with no image and a Read article button. The new daily post is the first card in the grid.
+- Every post needs a table of contents (`details.toc`) whose links match the H2 ids, then FAQ and Sources.
+- Increase the count in `<button ... data-filter="all" ...>All (16)</button>` (16 published posts now, including the featured one). The count is every published post, including the featured one.
+- Add one entry to the `blogPost` array of the `Blog` object in the page's JSON-LD:
+  `{"@type": "BlogPosting", "headline": "Creatine for wrestlers: what research shows", "url": "https://qubehydration.com/blog/creatine-for-wrestlers/"}`
+
+### 3. Update `blog/feed.xml`
+
+Insert a new `<item>` as the **first item** inside `<channel>`, directly after `<language>en-us</language>`. Keep the existing RSS 2.0 structure:
+
+```xml
+    <item>
+      <title>Creatine for wrestlers: what research shows</title>
+      <link>https://qubehydration.com/blog/creatine-for-wrestlers/</link>
+      <guid>https://qubehydration.com/blog/creatine-for-wrestlers/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 -0500</pubDate>
+      <description>Creatine for wrestlers: what two 2025 systematic reviews found on strength, power, body mass and safety, and what it means for your weigh-in.</description>
+    </item>
+```
+
+The title matches the post's H1, and the description matches its meta description. Never change an existing post's `<guid>`, because RSS readers use it to identify the post. Use RFC 822 dates at noon America/New_York time: `-0400` during US daylight saving time and `-0500` otherwise. Escape `&` as `&amp;` and `<` as `&lt;` in XML text.
+
+### 4. Update `sitemap.xml`
+
+Append the new post as one line at the end of `<urlset>`, just before `</urlset>`, and update the `<lastmod>` of the existing `https://qubehydration.com/blog/` entry:
+
+```xml
+  <url><loc>https://qubehydration.com/blog/creatine-for-wrestlers/</loc><lastmod>2026-12-29</lastmod></url>
+```
+
+Never list `/blog/_template/`, `404.html` or `thanks.html`.
+
+### 5. Link from a related post
+
+In one closely related existing post, add a natural sentence linking to the new post, inside that post's `div.article-body`. For example, in `blog/creatine-loading/index.html`:
+
+```html
+Wrestler? See <a href="../creatine-for-wrestlers/">creatine for wrestlers: what research shows</a>.
+```
+
+Only add the link. Keep the rest of that post as it is. Set its `dateModified` in JSON-LD and its `article:modified_time` to the edit date, and update that post's `<lastmod>` in `sitemap.xml`. Do the same whenever you edit an existing post.
+
+### 6. Update `llms.txt`
+
+Add a line at the top of the **Blog posts** list:
+
+```markdown
+- [Creatine for wrestlers: what research shows](https://qubehydration.com/blog/creatine-for-wrestlers/): One or two sentences describing the post.
+```
+
+### 7. Open the draft PR
+
+Keep the usual PR description: topic and keywords, why the topic fits, related links, sources opened and verified, claims left out, questions for Quinn to confirm, QA results, and the Netlify Deploy Preview URL. Mark the PR as a draft.
+
+## Carrying an existing open draft post into the new layout
+
+Draft PRs created before the redesign still contain the old page markup. Expect merge conflicts in `blog/index.html`, `blog/feed.xml`, `sitemap.xml` and the related post. **Do not merge an old draft as it is, and do not resolve conflicts by taking the old whole file.** Convert each draft separately, only after the redesign is on `main`.
+
+Example: PR #75, branch `blog/2026-12-29-creatine-for-wrestlers`, post `blog/creatine-for-wrestlers/index.html`.
+
+1. Save a copy of the old draft post and its PR description outside the working tree. Note the old index card, feed entry, sitemap entry, and the sentence added to the related post. The "Files changed" view of the PR shows all of these.
+
+   ```sh
+   git fetch origin
+   mkdir -p /tmp/qube-draft
+   git show origin/blog/2026-12-29-creatine-for-wrestlers:blog/creatine-for-wrestlers/index.html > /tmp/qube-draft/post.html
+   ```
+
+2. Start from the latest `main` that contains the redesign. You can use a new branch, for example `blog/2026-12-29-creatine-for-wrestlers-redesign`:
+
+   ```sh
+   git switch -c blog/2026-12-29-creatine-for-wrestlers-redesign origin/main
+   ```
+
+   Alternatively, merge `origin/main` into the existing draft branch and take the redesigned version of every shared file, then reapply only the new post's entries. Avoid force-pushing.
+
+3. Copy the current `blog/_template/index.html` to `blog/<slug>/index.html` with the **same slug**, so the public URL does not change.
+4. Transfer the content using this mapping:
+
+   | Old draft post | New template |
+   | --- | --- |
+   | `<title>`, meta description, canonical, article dates | Matching head tags and JSON-LD |
+   | `<h1>` | `section.article-hero` `<h1>` |
+   | First one or two sentences of the topic | `p.article-lead` (the meta description also works) |
+   | `.byline`, `.postmeta`, breadcrumb category | `.article-meta` and breadcrumb, using a category from the table above |
+   | `.takeaways` | `.takeaways` |
+   | Intro, H2 sections, `p.answer`, lists and citations | `div.article-body`, preserving the H2 `id` values and citation order |
+   | `div.tablewrap > table.sum` | `div.table-wrap > table.data` |
+   | `section.faq#faq` | `section.faq#faq`, plus matching FAQPage JSON-LD |
+   | Sources list under `h2#sources` | `ol.sources-list` under `h2#sources`, keeping `ref-1`, `ref-2`, etc. |
+   | `.author`, `.cta`, `.disclaimer` | Use the template's `.author-card`, `.article-cta` and `.article-disclaimer` |
+
+5. Build the table of contents from the transferred H2 headings. Rewrite internal links as relative links using the list above. Remove old inline styles, old stylesheets, old inline SVG logos and the old header and footer.
+6. Copy dates from the old draft. If Quinn publishes it on a later day and wants that day shown, update the visible date, both article meta dates, JSON-LD, index card, feed and sitemap together. Set the robots tag to indexable and fill in three related cards.
+7. Redo steps 2 through 6 of the daily workflow on the **current** shared files. You can copy the old feed `<item>` as it is (keep its guid), and the old sitemap `<url>` line. Do not copy the old `a.card` or `a.featured` markup into the blog index.
+8. If the old draft had no FAQ, remove the template's FAQ section, its table-of-contents entry and the FAQPage object from JSON-LD. For sources without a DOI, keep the original verified link, such as PubMed.
+9. Run the checks below and open a new draft PR that links back to the old one, with its original research notes and questions for Quinn. Leave the old PR open until Quinn decides to close it.
+10. Never list unpublished drafts in the shared files except as part of that draft's own PR.
+
+## Check before finishing
+
+From the repo root:
+
+```sh
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080/ and click through Home, Shop QUBE, Science, Blog and the new post. Check widths 320, 390, 768, 1024 and 1440 pixels for horizontal overflow. There must be no broken internal links or anchors, no missing images, and no browser console errors.
+
+Also confirm:
+
+- All JSON-LD parses, and both `sitemap.xml` and `blog/feed.xml` parse as XML:
+  ```sh
+  python3 -c "import xml.dom.minidom as x; [x.parse(p) for p in ['sitemap.xml','blog/feed.xml']]"
+  ```
+- The post appears exactly once in each of `blog/index.html`, its JSON-LD, `sitemap.xml`, `llms.txt` and `blog/feed.xml`.
+- JSON-LD `datePublished` matches the visible published date, and each FAQ in JSON-LD matches the visible FAQ.
+- No placeholder text remains.
+- No em dashes or en dashes in new copy.
+- The PR does not change the Founding Roster form, `netlify.toml`, prices or the prototype banner.
+
+Do not submit test signups on the live site. Use a mocked network response locally to test the form.
+
+## Founding Roster form
+
+The form is on the home page at `/#roster`. It is a static Netlify form named `founding-roster`, with `data-netlify="true"`, `netlify-honeypot="bot-field"` and `action="/thanks.html"`. Its fields are hidden `form-name`, `name`, `email`, `sport` and the hidden honeypot `bot-field`. `app.js` sends these as a URL-encoded POST to `/` and shows success only after a 2xx response. Without JavaScript, the browser posts normally and Netlify shows `thanks.html`.
+
+Keep the form in the static HTML so Netlify detects it during deployment. Do not rename the form or its fields; submissions continue to arrive in the same Netlify Forms list. `thanks.html` is noindex and is not in the sitemap. If another page needs the form, copy the entire form, give its inputs and labels unique IDs, and keep all names and attributes.
