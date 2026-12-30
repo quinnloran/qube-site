@@ -204,11 +204,10 @@ p{margin:0 0 1em}
 .note{font-size:14px;color:var(--muted);border-left:3px solid var(--orange);padding:4px 0 4px 14px;margin:18px 0 0}
 
 /* Roster */
-.roster-card .avatar{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:22px;color:#fff;margin-bottom:18px;background:var(--navy)}
-.roster-card:nth-child(2n) .avatar{background:var(--orange);color:var(--navy)}
-.roster-card:nth-child(3n) .avatar{background:#FF8A5C;color:var(--navy)}
-.roster-card .sport{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:8px}
 .placeholder-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:auto;padding-top:14px}
+.roster-signup{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.roster-signup .signup{align-items:center}
+.roster-signup h2{max-width:14ch}
 .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
 .portrait-slot{aspect-ratio:4/5;border-radius:24px;border:2px dashed #B9C4D1;background:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:12px;color:var(--muted)}
 .portrait-slot svg{width:72px;height:72px;color:#9AA8B8}
@@ -589,7 +588,7 @@ table.data tr:last-child td,table.data tr:last-child th{border-bottom:0}
 .hbar .track i.o{background:linear-gradient(90deg,#FF8A5C,var(--orange))}
 .hbar .ci{font-family:var(--mono);font-size:12px;color:var(--muted-dark);margin:6px 0 0}
 
-.day-media img[data-img="hero"]{object-position:62% 0%}
+.day-media img[data-img="morning"]{object-position:28% 42%}
 .day-media img[data-img="pregame"]{object-position:58% 46%}
 .day-media img[data-img="session"]{object-position:62% 38%}
 .day-media img[data-img="post"]{object-position:58% 28%}

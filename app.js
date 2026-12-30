@@ -71,22 +71,11 @@
     if (key && key.indexOf("Tart Cherry") === 0) key = "Tart Cherry";
     return byFmt[key] || byFmt["Citrus Burst"];
   }
-  /* Product page gallery only: citrus bundle uses the Johns Hopkins bottle shot. */
   function galleryMedia(fmt, flavor) {
-    var media = productMedia(fmt, flavor);
-    if (!media) return null;
-    var key = flavor;
-    if (key && key.indexOf("Tart Cherry") === 0) key = "Tart Cherry";
-    if (fmt === "bundle" && (!key || key === "Citrus Burst")) {
-      return {
-        src: BASE + "/assets/product-bundle-citrus-jhu-logo.webp",
-        alt: "Matte deep-navy QUBE canister beside a clear athletic water bottle of orange Citrus Burst drink with a Johns Hopkins University logo, and three navy QUBE Citrus Burst travel stick packs with orange bands"
-      };
-    }
-    return media;
+    return productMedia(fmt, flavor);
   }
   var PRODUCTS = {
-    jar: { name: "Home QUBE Tub + Square-Cup Scoop", img: BASE + "/assets/product-qube-jar-scoop.webp", servings: 30 },
+    jar: { name: "Home QUBE Tub", img: BASE + "/assets/product-qube-jar-scoop.webp", servings: 30 },
     sticks: { name: "Travel Sticks (30-pack)", img: BASE + "/assets/product-sticks-citrus-v3.webp", servings: 30 },
     bundle: { name: "Home + Gym Bag Bundle", img: BASE + "/assets/product-bundle-citrus-v3.webp", servings: 60 }
   };
@@ -380,7 +369,7 @@
   if (pdp) {
     var state = { format: "jar", flavor: "Citrus Burst", plan: "sub", qty: 1 };
     var FORMATS = {
-      jar: { price: 39, servings: 30, img: "jar", label: "Home QUBE Tub + Square-Cup Scoop" },
+      jar: { price: 39, servings: 30, img: "jar", label: "Home QUBE Tub" },
       sticks: { price: 45, servings: 30, img: "sticks", label: "Travel Sticks (30-pack)" },
       bundle: { price: 76, servings: 60, img: "bundle", label: "Home + Gym Bag Bundle" }
     };
