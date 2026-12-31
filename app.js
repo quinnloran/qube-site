@@ -431,7 +431,7 @@
       $("#flavor-current").textContent = state.flavor;
       $("#format-current").textContent = f.label;
       ["jar", "sticks", "bundle"].forEach(function (k) {
-        var el = $('[data-from-price="' + k + '"]'); if (el) el.textContent = "From " + money(FORMATS[k].price * 0.8);
+        var el = $('[data-from-price="' + k + '"]'); if (el) el.innerHTML = '<s><span class="sr-only">Regular price </span>' + money(FORMATS[k].price) + '</s> <b><span class="sr-only">Subscribe price </span>' + money(FORMATS[k].price * 0.8) + '</b>';
       });
       $("#plan-sub-price").textContent = money(price(state.format, "sub"));
       $("#plan-sub-was").textContent = money(f.price);
@@ -440,6 +440,8 @@
       var per = p / f.servings;
       $("#per-serving").textContent = money(per) + " per serving";
       $("#add-price").textContent = money(p * state.qty);
+      var was = $("#add-was");
+      if (was) { was.hidden = state.plan !== "sub"; was.innerHTML = '<span class="sr-only">Regular price </span>' + money(f.price * state.qty); }
       $("#pdp-qty").textContent = state.qty;
     }
     $$("[data-format]").forEach(function (b) { b.addEventListener("click", function () { state.format = b.getAttribute("data-format"); setMain(FORMATS[state.format].img); render(); }); });
